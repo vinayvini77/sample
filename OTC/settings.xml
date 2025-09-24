@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<con:interface xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xmlns:con="http://eviware.com/soapui/config" xsi:type="con:RestService" id="d2379f2d-ebc1-412e-87f2-9233dcc9bcbf" wadlVersion="http://wadl.dev.java.net/2009/02" name="OTC" type="rest">
+  <con:settings id="d1e7b6d4-362c-4dcc-a12b-a6f8fea32eef">
+    <con:setting id="1d6143f9-75a6-4e1b-81eb-c0db3f3bd323fileName">OTC</con:setting>
+    <con:setting id="d2379f2d-ebc1-412e-87f2-9233dcc9bcbffileName">OTC</con:setting>
+  </con:settings>
+  <con:definitionCache type="TEXT" rootPart=""/>
+  <con:endpoints/>
+  <con:environmentSpec>
+    <con:entry environmentId="2ac3345a-6beb-48cf-b642-6a86d5ae25e6">
+      <con:authProfile>Inherit From Parent</con:authProfile>
+    </con:entry>
+  </con:environmentSpec>
+</con:interface>

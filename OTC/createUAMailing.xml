@@ -1,0 +1,160 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<con:resource xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xmlns:con="http://eviware.com/soapui/config" name="createUAMailing" path="/{mailedby}/{mobo}/uamailing" id="e2c80087-fec8-45f4-b476-202f04905567">
+  <con:settings id="869cc55c-eb2b-4bd7-b2c6-21884d5ab624">
+    <con:setting id="80c30f92-75c8-44a7-a86f-4f9b02cf53e4fileName">createUAMailing</con:setting>
+    <con:setting id="a7582fdb-5b69-4df2-b7d9-b1d70fea68fcfileName">createUAMailing</con:setting>
+    <con:setting id="f48919f5-3481-4472-97ce-3443cec14146fileName">createUAMailing</con:setting>
+    <con:setting id="4b38779d-cb44-40ab-987b-8b1b2416b30afileName">createUAMailing</con:setting>
+    <con:setting id="7527daaf-d1fd-45cb-a40f-5a3c4c22ffeffileName">createUAMailing</con:setting>
+    <con:setting id="e2c80087-fec8-45f4-b476-202f04905567fileName">createUAMailing</con:setting>
+  </con:settings>
+  <con:parameters>
+    <con:parameter>
+      <con:name>mailedby</con:name>
+      <con:value>${Data Source#mailedby}</con:value>
+      <con:style>TEMPLATE</con:style>
+      <con:default>${Data Source#mailedby}</con:default>
+    </con:parameter>
+    <con:parameter>
+      <con:name>mobo</con:name>
+      <con:value>${Data Source#mobo}</con:value>
+      <con:style>TEMPLATE</con:style>
+      <con:default>${Data Source#mobo}</con:default>
+    </con:parameter>
+  </con:parameters>
+  <con:method name="Method 1" id="b81a5824-6dcb-403a-9239-6757adf79263" method="POST">
+    <con:settings/>
+    <con:parameters/>
+    <con:representation type="FAULT">
+      <con:mediaType xsi:nil="true"/>
+      <con:status>404 400 413 415</con:status>
+      <con:params/>
+      <con:element>data</con:element>
+    </con:representation>
+    <con:representation type="REQUEST">
+      <con:mediaType>multipart/related</con:mediaType>
+      <con:params/>
+    </con:representation>
+    <con:representation type="FAULT">
+      <con:mediaType>application/xml;charset=UTF-8</con:mediaType>
+      <con:status>415 400</con:status>
+      <con:params/>
+      <con:element xmlns:mes="http://www.canadapost.ca/ws/messages">mes:messages</con:element>
+    </con:representation>
+    <con:representation type="RESPONSE">
+      <con:mediaType xsi:nil="true"/>
+      <con:status>0</con:status>
+      <con:params/>
+      <con:element>data</con:element>
+    </con:representation>
+    <con:representation type="REQUEST">
+      <con:mediaType>multipart/mixed</con:mediaType>
+      <con:params/>
+    </con:representation>
+    <con:representation type="REQUEST">
+      <con:mediaType>application/json</con:mediaType>
+      <con:params/>
+    </con:representation>
+    <con:representation type="REQUEST">
+      <con:mediaType>application/xml</con:mediaType>
+      <con:params/>
+    </con:representation>
+    <con:representation type="REQUEST">
+      <con:mediaType>multipart/form-data-split</con:mediaType>
+      <con:params/>
+    </con:representation>
+    <con:representation type="REQUEST">
+      <con:mediaType>multipart/form-data</con:mediaType>
+      <con:params/>
+    </con:representation>
+    <con:representation type="FAULT">
+      <con:mediaType>text/html</con:mediaType>
+      <con:status>503</con:status>
+      <con:params/>
+      <con:element>html</con:element>
+    </con:representation>
+    <con:request name="Request 1" id="c57a892c-395f-4031-b1b5-1523eda118d3" mediaType="application/json" postQueryString="false">
+      <con:settings>
+        <con:setting id="com.eviware.soapui.impl.wsdl.WsdlRequest@request-headers"><![CDATA[<xml-fragment><con:entry key="Mailed-By" value="${Data Source#customer}" xmlns:con="http://eviware.com/soapui/config"/><con:entry key="Accept" value="application/vnd.cpc.uamailing+xml" xmlns:con="http://eviware.com/soapui/config"/><con:entry key="Content-Type" value="multipart/related; boundary=split; type=&quot;application/vnd.cpc.uamailing+xml&quot;; charset=UTF-8;" xmlns:con="http://eviware.com/soapui/config"/><con:entry key="Source-App" value="${Data Source#sourceapp}" xmlns:con="http://eviware.com/soapui/config"/></xml-fragment>]]></con:setting>
+      </con:settings>
+      <con:endpoint>http://ows-arz-sha-pcimst-02.cpggpc.ca:5007</con:endpoint>
+      <con:request><![CDATA[--split
+Content-Type: application/vnd.cpc.uamailing+xml; charset=UTF-8
+
+<?xml version="1.0" encoding="UTF-8" standalone="yes"?>
+<uamailing xmlns="http://www.canadapost.ca/ws/uamailing">
+    <external-reference>${Data Source#customerreference}</external-reference>
+    <mailing-characteristics>
+        <piece-size-code>${Data Source#piecesizecode}</piece-size-code>
+        <piece-thickness-code>${Data Source#piece-thickness-code}</piece-thickness-code>
+        <contact-phone>${Data Source#phone}</contact-phone>
+    </mailing-characteristics>
+    <billing-info>
+        <method-of-payment>${Data Source#mop}</method-of-payment>
+        <contract>${Data Source#contract}</contract>
+        <paid-by-customer>${Data Source#customer}</paid-by-customer>
+    </billing-info>
+    <mail-piece-specifications/>
+</uamailing>
+
+--split
+Content-Type: text/plain
+
+"${Data Source#recordtype}","${Data Source#weightperpiece}","${Data Source#costcentre}","${Data Source#titleofmailpiece1}","${Data Source#transportationrequired}","${Data Source#depositlocation}","${Data Source#deliverytiming}","${Data Source#depositdate}","${Data Source#before11}","${Data Source#consumerchoice}","${Data Source#containertype}","${Data Source#piecedperbundle}","${Data Source#bundlespercontainer}","${Data Source#ref1}","${Data Source#ref2}","${Data Source#housesflag}","${Data Source#apartmentsflag}","${Data Source#farmsflag}","${Data Source#businessesflag}","${Data Source#fsa}","${Data Source#fromdmtype}","${Data Source#todmtype}","${Data Source#secondarydiname}","${Data Source#housescount}","${Data Source#apartmentscount}","${Data Source#farmscount}","${Data Source#businessescountcount}"
+
+--split--]]></con:request>
+      <con:credentials>
+        <con:selectedAuthProfile>No Authorization</con:selectedAuthProfile>
+        <con:authType>No Authorization</con:authType>
+      </con:credentials>
+      <con:jmsConfig JMSDeliveryMode="PERSISTENT"/>
+      <con:parameters>
+        <con:entry key="mailedby" value="${Data Source#customer}"/>
+        <con:entry key="mobo" value="${Data Source#customer}"/>
+      </con:parameters>
+      <con:parameterOrder>
+        <con:entry>mailedby</con:entry>
+        <con:entry>mobo</con:entry>
+      </con:parameterOrder>
+      <con:environmentSpec>
+        <con:entry environmentId="4b10190c-1e8d-42df-8847-eab798c6c166">
+          <con:authProfile>Inherit From Parent</con:authProfile>
+        </con:entry>
+        <con:entry environmentId="b5bdcbc7-7e98-4ee4-855f-52ac615e81e8">
+          <con:authProfile>Mail</con:authProfile>
+        </con:entry>
+        <con:entry environmentId="df23a818-a69e-47ef-b6c1-42c0ede2e029">
+          <con:authProfile>Inherit From Parent</con:authProfile>
+        </con:entry>
+        <con:entry environmentId="93233282-5ea4-4e8d-88c3-3341b25cf60e">
+          <con:authProfile>Inherit From Parent</con:authProfile>
+        </con:entry>
+        <con:entry environmentId="2ac3345a-6beb-48cf-b642-6a86d5ae25e6">
+          <con:authProfile>TMDM</con:authProfile>
+        </con:entry>
+      </con:environmentSpec>
+    </con:request>
+    <con:environmentSpec>
+      <con:entry environmentId="df23a818-a69e-47ef-b6c1-42c0ede2e029">
+        <con:authProfile>Inherit From Parent</con:authProfile>
+      </con:entry>
+      <con:entry environmentId="93233282-5ea4-4e8d-88c3-3341b25cf60e">
+        <con:authProfile>Inherit From Parent</con:authProfile>
+      </con:entry>
+      <con:entry environmentId="2ac3345a-6beb-48cf-b642-6a86d5ae25e6">
+        <con:authProfile>Inherit From Parent</con:authProfile>
+      </con:entry>
+    </con:environmentSpec>
+  </con:method>
+  <con:environmentSpec>
+    <con:entry environmentId="df23a818-a69e-47ef-b6c1-42c0ede2e029">
+      <con:authProfile>Inherit From Parent</con:authProfile>
+    </con:entry>
+    <con:entry environmentId="93233282-5ea4-4e8d-88c3-3341b25cf60e">
+      <con:authProfile>Inherit From Parent</con:authProfile>
+    </con:entry>
+    <con:entry environmentId="2ac3345a-6beb-48cf-b642-6a86d5ae25e6">
+      <con:authProfile>Inherit From Parent</con:authProfile>
+    </con:entry>
+  </con:environmentSpec>
+</con:resource>

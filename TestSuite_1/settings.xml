@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<con:testSuite xmlns:con="http://eviware.com/soapui/config" id="2ef47475-7cf1-432e-af24-03438178641f" name="TestSuite_1">
+  <con:settings id="2cae7e8b-fe34-48f5-b89d-ede78508a896">
+    <con:setting id="2ef47475-7cf1-432e-af24-03438178641ffileName">TestSuite_1</con:setting>
+  </con:settings>
+  <con:runType>SEQUENTIAL</con:runType>
+  <con:properties/>
+  <con:reportParameters/>
+</con:testSuite>

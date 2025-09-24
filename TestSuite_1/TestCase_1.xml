@@ -1,0 +1,95 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<con:testCase xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xmlns:con="http://eviware.com/soapui/config" id="9e22635f-bca5-4ae2-b2c5-7dd77a3f82bb" discardOkResults="false" failOnError="false" failTestCaseOnErrors="true" keepSession="false" name="TestCase_1" searchProperties="true" timeout="0">
+  <con:settings id="99823cf9-552a-476b-bda8-45060f14c7f2">
+    <con:setting id="9e22635f-bca5-4ae2-b2c5-7dd77a3f82bbfileName">TestCase_1</con:setting>
+  </con:settings>
+  <con:testStep type="restrequest" name="createUAMailing" id="79718dae-6279-49b1-969f-1a7316284816">
+    <con:settings/>
+    <con:config service="OTC" resourcePath="/{mailedby}/{mobo}/uamailing" methodName="Method 1" xsi:type="con:RestRequestStep">
+      <con:restRequest name="createUAMailing" id="10fda03a-9c84-41fc-9462-c8abf3853992" mediaType="multipart/related" postQueryString="false">
+        <con:settings>
+          <con:setting id="com.eviware.soapui.impl.wsdl.WsdlRequest@request-headers"><![CDATA[<xml-fragment><con:entry key="Mailed-By" value="0009999682" xmlns:con="http://eviware.com/soapui/config"/><con:entry key="Accept-Language" value="en-CA" xmlns:con="http://eviware.com/soapui/config"/><con:entry key="Accept" value="application/vnd.cpc.uamailing+xml" xmlns:con="http://eviware.com/soapui/config"/><con:entry key="Source-App" value="ESTO" xmlns:con="http://eviware.com/soapui/config"/><con:entry key="Content-Type" value="multipart/related; boundary=split; type=&quot;application/vnd.cpc.uamailing+xml&quot;; charset=UTF-8;" xmlns:con="http://eviware.com/soapui/config"/></xml-fragment>]]></con:setting>
+          <con:setting id="RecordRequestRepresentations">false</con:setting>
+        </con:settings>
+        <con:endpoint>http://ows-arz-sha-pcimst-02.cpggpc.ca:5004/mail</con:endpoint>
+        <con:request><![CDATA[--split
+Content-Type: application/vnd.cpc.uamailing+xml; charset=UTF-8
+
+<?xml version="1.0" encoding="UTF-8" standalone="yes"?>
+<uamailing xmlns="http://www.sample.ca/ws/uamailing">
+    <external-reference></external-reference>
+    <mailing-characteristics>
+        <piece-size-code></piece-size-code>
+        <piece-thickness-code></piece-thickness-code>
+        <contact-phone></contact-phone>
+    </mailing-characteristics>
+    <billing-info>
+        <method-of-payment></method-of-payment>
+        <contract></contract>
+        <paid-by-customer></paid-by-customer>
+    </billing-info>
+    <mail-piece-specifications/>
+</uamailing>
+
+--split
+Content-Type: text/plain
+
+"04","30.00","","EF XT NLC bug","N","","0","2024/09/06","N","Y","FP","100","20","","","Y","Y","Y","Y","K7V","LC0001","LC0001","RENFREW","471","244","0","24"
+"04","30.00","","EF XT NLC bug","N","","0","2024/09/06","N","Y","FP","100","20","","","Y","Y","Y","Y","K7V","LC0002","LC0002","RENFREW","459","51","0","6"
+--split--]]></con:request>
+        <con:originalUri>http://ows-arz-sha-pcimst-02.cpggpc.ca/mail</con:originalUri>
+        <con:assertion type="Valid HTTP Status Codes" id="2b3ca7e5-853f-4392-8855-0f4a14e9f2e1" name="Valid HTTP Status Codes">
+          <con:settings/>
+          <con:configuration>
+            <codes>200</codes>
+          </con:configuration>
+        </con:assertion>
+        <con:assertion type="Response SLA Assertion" id="0695096f-33fa-45ec-af0d-9bf3f4092bfd" name="Response SLA">
+          <con:configuration>
+            <SLA>200</SLA>
+          </con:configuration>
+        </con:assertion>
+        <con:credentials>
+          <con:username>admin</con:username>
+          <con:password>password</con:password>
+          <con:selectedAuthProfile>Basic</con:selectedAuthProfile>
+          <con:addedBasicAuthenticationTypes>Basic</con:addedBasicAuthenticationTypes>
+          <con:authType>Global HTTP Settings</con:authType>
+        </con:credentials>
+        <con:jmsConfig JMSDeliveryMode="PERSISTENT"/>
+        <con:parameters>
+          <con:entry key="mailedby" value="0009999682"/>
+          <con:entry key="mobo" value="0009999682"/>
+        </con:parameters>
+        <con:parameterOrder>
+          <con:entry>mailedby</con:entry>
+          <con:entry>mobo</con:entry>
+        </con:parameterOrder>
+        <con:environmentSpec>
+          <con:entry environmentId="4b10190c-1e8d-42df-8847-eab798c6c166">
+            <con:authProfile>Inherit From Parent</con:authProfile>
+          </con:entry>
+          <con:entry environmentId="b5bdcbc7-7e98-4ee4-855f-52ac615e81e8">
+            <con:authProfile>Mail</con:authProfile>
+          </con:entry>
+          <con:entry environmentId="df23a818-a69e-47ef-b6c1-42c0ede2e029">
+            <con:authProfile>Inherit From Parent</con:authProfile>
+          </con:entry>
+          <con:entry environmentId="93233282-5ea4-4e8d-88c3-3341b25cf60e">
+            <con:authProfile>Inherit From Parent</con:authProfile>
+          </con:entry>
+          <con:entry environmentId="2ac3345a-6beb-48cf-b642-6a86d5ae25e6">
+            <con:authProfile>TMDM</con:authProfile>
+          </con:entry>
+        </con:environmentSpec>
+      </con:restRequest>
+    </con:config>
+  </con:testStep>
+  <con:properties/>
+  <con:reportParameters/>
+  <con:environmentSpec>
+    <con:entry environmentId="2ac3345a-6beb-48cf-b642-6a86d5ae25e6">
+      <con:authProfile>Inherit From Parent</con:authProfile>
+    </con:entry>
+  </con:environmentSpec>
+</con:testCase>
